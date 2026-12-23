@@ -409,3 +409,16 @@ fieldset:not(.pick) span{padding:.65rem 1.1rem;font-size:.95rem;line-height:1.3}
 @media (max-width:760px){.p-top[style*="100%"]>img{aspect-ratio:3/4}.p-top[style*="100%"] h1{font-size:clamp(1.7rem,9vw,3.4rem)}.p-top[style*="100%"]>div{padding-bottom:1.5rem}}
 .p-login input{border:0;border-bottom:1px solid #1d151280;color:var(--ink);background:none}
 @media (min-width:1001px){.p-end{display:grid;grid-template-columns:auto minmax(0,1fr) auto}}
+/* slimmer bar, no rule under it */
+:root{--bar:3.75rem}
+.nav:after{display:none}
+.nav .nav-cta{padding:.6rem 1.15rem;font-size:.92rem}
+@media (min-width:1001px){.nav-logo img{width:7.6rem}}
+@media (max-width:1000px){:root{--bar:3.5rem}.nav-logo img{width:6.4rem}}
+@media (max-width:340px){.nav .nav-cta{padding:.55rem .7rem;font-size:.86rem}.nav-logo img{width:5rem}}
+
+/* closing form: choices and send share one line; the chosen option is outlined so only Send is solid */
+.b-form fieldset,.join fieldset{grid-column:1/-1;align-items:center}
+:is(.b-form,.join) fieldset .btn{margin-left:auto}
+fieldset:not(.pick) input:checked+span{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (max-width:600px){:is(.b-form,.join) fieldset label{flex:1 1 9rem}:is(.b-form,.join) fieldset span{text-align:center;padding-left:.5rem;padding-right:.5rem}:is(.b-form,.join) fieldset .btn{margin:.4rem 0 0;width:100%;justify-content:center}}

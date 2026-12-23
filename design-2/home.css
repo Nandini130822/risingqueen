@@ -188,3 +188,27 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
 .nav:not(.solid):not(.open){background:linear-gradient(rgba(58,18,52,.72),rgba(58,18,52,0));color:#fff;border-color:transparent;box-shadow:none}
 .nav:not(.solid):not(.open) .nav-cta{background-color:#fff;border-color:#fff;color:var(--ink)}
 .nav:not(.solid):not(.open) .burger i{background:#fff}.nav:not(.solid):not(.open):after{background:rgba(255,255,255,.28)}
+
+/* awards banner: ivory field, photograph set in a fine offset frame */
+.honour{background:#F8F5F0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(2rem,6vw,7rem);padding:clamp(3rem,6vw,6.5rem) var(--pad);margin-bottom:var(--gap)}
+.honour h2{font-size:clamp(2.2rem,4.4vw,4.7rem);line-height:1.08}.honour p{margin:1.4rem 0 2rem;max-width:36ch;color:var(--soft)}
+.honour figure{position:relative;margin:0 clamp(.8rem,1.6vw,1.75rem) clamp(.8rem,1.6vw,1.75rem) 0}.honour figure:before{content:"";position:absolute;inset:clamp(.8rem,1.6vw,1.75rem) calc(-1*clamp(.8rem,1.6vw,1.75rem)) calc(-1*clamp(.8rem,1.6vw,1.75rem)) clamp(.8rem,1.6vw,1.75rem);border:1px solid #B08D4F}
+.honour img{position:relative;width:100%;aspect-ratio:1.12;object-fit:cover;object-position:50% 10%}
+@media (max-width:760px){.honour{grid-template-columns:minmax(0,1fr)}.honour figure{order:-1}.honour h2{font-size:clamp(1.9rem,9.6vw,3.6rem)}}
+
+/* looks banner: four tall photographs, the one you point at opens up */
+.looks{position:relative;margin-bottom:var(--gap);color:#fff}
+.looks-row{display:flex;gap:2px;height:clamp(28rem,46vw,86svh)}
+.looks figure{position:relative;flex:1 1 0;min-width:0;margin:0;overflow:hidden;transition:flex-grow .9s var(--ease)}
+.looks img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.looks figcaption{position:absolute;top:1.1rem;left:1.25rem;margin:0;color:#fff;font-size:1rem;text-shadow:0 0 14px rgba(29,10,26,.9),0 0 3px rgba(29,10,26,.6)}
+.looks:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(58,18,52,.92),rgba(58,18,52,.5) 45%,rgba(58,18,52,0));pointer-events:none}
+.looks-copy{position:absolute;z-index:1;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;padding:0 var(--pad) clamp(1.5rem,3vw,3.25rem)}
+.looks h2{font-size:clamp(2.2rem,5.4vw,5.6rem);line-height:1.05}.looks .btn{background-color:#fff;border-color:#fff;color:var(--ink)}
+@media (hover:hover) and (min-width:761px){.looks figure:hover{flex-grow:1.7}}
+@media (max-width:760px){.looks-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.looks figure{aspect-ratio:3/4}.looks:after{inset:60% 0 0}.looks h2{font-size:clamp(1.8rem,9.4vw,3.4rem)}}
+.b-hero>img{object-position:100% 0}
+@media (max-width:760px){.b-hero>img{object-position:96% 0}}
+@media (max-width:760px){.looks figure:nth-child(1){order:3}.looks:after{inset:66% 0 0}.looks figure:nth-child(2){order:1}.looks figure:nth-child(3){order:2}.looks figure:nth-child(4){order:4}.looks-copy{padding-bottom:1.25rem;gap:.75rem 2rem}.looks h2{font-size:clamp(1.6rem,8vw,3rem)}}
+@media (min-width:761px) and (max-width:1200px){.b-form{grid-template-columns:minmax(0,1fr)}.b-form>div{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between}.b-form address{margin:0;display:flex;flex-wrap:wrap;gap:.5rem 2rem}}
+.fee-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem clamp(1.25rem,2.4vw,2.25rem)}.fee-row .fee{color:var(--soft)}

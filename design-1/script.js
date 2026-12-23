@@ -18,7 +18,7 @@ function frame(){
   if(calm.matches||!stage)return;
   const r=stage.getBoundingClientRect();
   if(r.bottom<0||r.top>innerHeight)return;
-  photo.style.setProperty('--k',Math.min(1,Math.max(0,r.top/innerHeight)).toFixed(4));
+  photo.style.setProperty('--k',(1-Math.min(1,Math.max(0,-r.top/Math.max(1,r.height-innerHeight)))).toFixed(4));
 }
 const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame();
