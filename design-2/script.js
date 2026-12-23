@@ -66,3 +66,18 @@ if(light){
   light.onclick=e=>{const s=e.target.closest('.step');if(s)show(at+ +s.dataset.s);else if(e.target.closest('.close')||e.target.tagName!=='IMG')light.close()};
   light.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
 }
+
+// questions: one answer open at a time, and each one brings its own photograph
+const faq=document.querySelector('.faq-photo');
+if(faq){
+  const qs=[...document.querySelectorAll('details[data-photo]')],pics=qs.map((d,i)=>{
+    if(!i)return faq.querySelector('img');
+    const m=new Image();m.loading='lazy';m.alt='';m.src=`assets/${d.dataset.photo}.webp`;faq.append(m);return m;
+  });
+  pics[0].classList.add('on');
+  qs.forEach((d,i)=>d.addEventListener('toggle',()=>{
+    if(!d.open)return;
+    qs.forEach(x=>{if(x!==d)x.open=false});
+    pics.forEach((m,k)=>{m.classList.toggle('on',k===i);m.alt=k===i?qs[k].dataset.alt:''});
+  }));
+}

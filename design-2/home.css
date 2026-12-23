@@ -157,3 +157,24 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
   .b-end>.b-copy{align-self:end;max-width:none;padding:0 var(--pad) 1.75rem}
 }
 @media (min-width:761px) and (max-width:1000px){.b-way>.b-copy{flex-wrap:nowrap}.b-way .b-copy h2{font-size:1.9rem}.b-way .btn{padding:.9rem 1.1rem}}
+.b-way .btn{padding:.85rem 1.5rem}.m-crown span{padding:.7rem 1rem;font-size:.95rem;font-weight:400}
+/* what she takes home: list beside one tall photograph */
+.b-way{margin-bottom:clamp(3rem,5vw,5rem)}
+.gains{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(1.5rem,5vw,5.5rem)}
+.gains>div{display:flex;flex-direction:column;justify-content:space-between}
+.gains h2{font-size:clamp(2.2rem,4.4vw,4.6rem);line-height:1.1;max-width:10em}
+.gains ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,3.2vw,3.25rem) var(--gut)}
+.gains h3{font-size:clamp(1.4rem,2vw,2.1rem)}
+.gains figure{aspect-ratio:1/1.08;overflow:hidden}.gains figure img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+@media (max-width:760px){.gains{grid-template-columns:minmax(0,1fr)}.gains figure{order:-1;aspect-ratio:4/5}.gains h2{font-size:9.4vw}}
+@media (max-width:300px){.gains ul{grid-template-columns:minmax(0,1fr)}}
+
+/* questions: photographs cross-fade in a frame that keeps its size */
+.faq-photo{position:relative;overflow:hidden;align-self:start;margin:0;aspect-ratio:3/4.6;background:#EFEBE9}
+.faq-photo img,.mosaic .faq-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%;opacity:0;transform:none!important;transition:opacity .7s ease}
+.faq-photo img.on,.mosaic .faq-photo img.on{opacity:1}
+@media (max-width:760px){.faq-photo{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.faq-photo img{transition:none}}
+/* closing form: fields, then the choice, then the button, all on one left edge */
+.b-form form{row-gap:1.6rem}.b-form fieldset,.b-form form>.btn{grid-column:1/-1}.b-form form>.btn{justify-self:start}
+@media (min-width:1001px){.help>.faq-photo{width:100%;height:auto;min-height:0;aspect-ratio:3/5.2}}

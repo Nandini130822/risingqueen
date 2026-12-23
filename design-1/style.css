@@ -331,3 +331,18 @@ body>footer a,.join address a{overflow-wrap:anywhere}.note a{color:inherit}
 dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9}dialog.film .close{bottom:auto;top:.6rem}
 /* finale photograph runs edge to edge, heading on the page margin */
 .stage{padding:0}.stage h2{padding-left:var(--pad);padding-right:var(--pad)}
+
+/* buttons: slimmer and lighter everywhere */
+.btn,.nav .nav-cta{font-size:.95rem;font-weight:400;letter-spacing:.01em;padding:.85rem 1.5rem;gap:.6rem}
+.nav .nav-cta{padding:.75rem 1.3rem}
+.btn i{border-width:4.5px 0 4.5px 7.5px}
+@media (max-width:340px){.nav .nav-cta{padding:.65rem .75rem;font-size:.88rem}.btn{padding-left:1.1rem;padding-right:1.1rem}}
+
+/* questions: photographs cross-fade in a frame that keeps its size */
+.faq-photo{position:relative;overflow:hidden;align-self:start;margin:0;aspect-ratio:4/5;background:#EFEBE9}
+.faq-photo img,.mosaic .faq-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%;opacity:0;transform:none!important;transition:opacity .7s ease}
+.faq-photo img.on,.mosaic .faq-photo img.on{opacity:1}
+@media (max-width:760px){.faq-photo{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.faq-photo img{transition:none}}
+/* choices: compact, side by side */
+fieldset:not(.pick) span{padding:.65rem 1.1rem;font-size:.95rem;line-height:1.3}
