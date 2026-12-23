@@ -139,3 +139,21 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
   .b-hero .b-copy p{margin:.75rem 0 1.25rem}
 }
 .b-hero .b-copy>div{display:block}
+/* journey and closing banners: headings on the photograph too, clear of every face */
+.b-way,.b-end{display:grid;grid-template-columns:minmax(0,1fr)}
+:is(.b-way,.b-end)>img,:is(.b-way,.b-end)::after,:is(.b-way,.b-end)>.b-copy{grid-area:1/1}
+:is(.b-way,.b-end)::after{content:"";pointer-events:none}
+:is(.b-way,.b-end)>.b-copy{z-index:1;margin:0;max-width:none;background:none;color:#fff}
+.b-way>img{height:auto;min-height:0;aspect-ratio:1600/745;object-position:50% 100%}
+.b-way::after{background:linear-gradient(0deg,rgba(58,18,52,.9),rgba(58,18,52,.6) 20%,rgba(58,18,52,0) 42%)}
+.b-way>.b-copy{align-self:end;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding:0 var(--pad) clamp(1.25rem,2.4vw,2.75rem)}
+.b-way>.b-copy>div{margin:0}.b-way .btn{background-color:#fff;border-color:#fff;color:var(--ink)}
+.b-end::after{background:linear-gradient(90deg,rgba(58,18,52,.8),rgba(58,18,52,.5) 30%,rgba(58,18,52,0) 50%)}
+.b-end>.b-copy{align-self:center;padding:0 0 0 var(--pad);max-width:42%}
+@media (max-width:760px){
+  .b-way>img{aspect-ratio:3/4}
+  .b-way::after{background:linear-gradient(0deg,rgba(58,18,52,.94),rgba(58,18,52,.7) 24%,rgba(58,18,52,0) 44%)}
+  .b-end::after{background:linear-gradient(0deg,rgba(58,18,52,.9),rgba(58,18,52,.5) 26%,rgba(58,18,52,0) 50%)}
+  .b-end>.b-copy{align-self:end;max-width:none;padding:0 var(--pad) 1.75rem}
+}
+@media (min-width:761px) and (max-width:1000px){.b-way>.b-copy{flex-wrap:nowrap}.b-way .b-copy h2{font-size:1.9rem}.b-way .btn{padding:.9rem 1.1rem}}
