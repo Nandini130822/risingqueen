@@ -437,3 +437,11 @@ body>footer{border-top:1px solid var(--line)}
 :is(h1,h2):not(#_):not(.b-hero *){line-height:1.13}
 /* more air between sections */
 :root{--gap:clamp(3rem,5.6vw,6rem)}
+/* guests: two portraits side by side, name and action under each */
+.p-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,3.25rem);padding:0 var(--pad);margin-bottom:var(--gap)}
+.p-duo .p-row{display:flex;flex-direction:column;gap:clamp(1.1rem,1.8vw,1.8rem);padding:0;margin:0;align-items:stretch}
+.p-duo .p-row>figure{order:0;aspect-ratio:1/1.08;border-radius:.8rem}
+.p-duo .p-row>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1.5rem;align-items:center;border-top:1px solid #B08D4F;padding-top:clamp(1rem,1.6vw,1.6rem)}
+.p-duo .p-row .lede{margin:0;grid-column:1}.p-duo .p-row .btn{margin:0;grid-column:2;grid-row:1/3}
+@media (max-width:900px){.p-duo .p-row>div{grid-template-columns:minmax(0,1fr)}.p-duo .p-row .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:.6rem}}
+@media (max-width:600px){.p-duo{grid-template-columns:minmax(0,1fr);row-gap:2.5rem}.p-duo .p-row>figure{aspect-ratio:4/5}}
