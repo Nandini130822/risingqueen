@@ -289,3 +289,10 @@ main h2:not(#_){font-size:clamp(1.9rem,3.4vw,3.7rem)}
 /* more air between sections */
 :root{--gap:clamp(3rem,5.6vw,6rem)}
 @media (min-width:761px){.tribute{margin-bottom:var(--gap)}}
+/* gains: list sits right under the heading; the photo takes the height of the text */
+@media (min-width:761px){
+  .gains>div{justify-content:flex-start;gap:clamp(1.4rem,2.2vw,2.4rem)}
+  .gains figure{min-height:0}
+  .gains ul{gap:clamp(1.4rem,2.2vw,2.4rem) var(--gut)}
+  .gains li{padding-top:clamp(1rem,1.5vw,1.6rem)}
+}
