@@ -258,3 +258,9 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
 }
 @media (min-width:761px){.gains figure{aspect-ratio:1/.86;min-height:0}}
 @media (min-width:761px){.gains figure{aspect-ratio:auto;min-height:clamp(20rem,31vw,60rem);position:relative;min-width:0}.gains figure img{position:absolute;inset:0}}
+/* awards banner: photo on the left so it never stacks on the portrait below */
+@media (min-width:761px){
+  .tribute{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);margin-bottom:calc(var(--gap) + clamp(1rem,2vw,2rem))}
+  .tribute figure{order:-1;margin:0 0 clamp(.8rem,1.6vw,1.75rem) clamp(.8rem,1.6vw,1.75rem)}
+  .tribute figure:before{inset:clamp(.8rem,1.6vw,1.75rem) clamp(.8rem,1.6vw,1.75rem) calc(-1*clamp(.8rem,1.6vw,1.75rem)) calc(-1*clamp(.8rem,1.6vw,1.75rem))}
+}
