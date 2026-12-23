@@ -120,3 +120,8 @@ main>.note{font-size:.95rem;color:var(--soft);padding-top:.9rem;max-width:none}
 }
 dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9}dialog.film .close{bottom:auto;top:.6rem}
 .m-crowns .link{align-self:flex-start}
+
+.gains{padding:0 var(--pad);margin-bottom:var(--gap)}.gains h2{font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.14;margin-bottom:clamp(1.5rem,2.6vw,2.75rem)}
+.gains ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}.gains li{border-top:1px solid var(--ink);padding-top:1rem}.gains h3{font-size:clamp(1.35rem,1.8vw,1.8rem);margin-bottom:.35rem}.gains p{color:var(--soft)}
+@media (max-width:760px){.gains ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}}
+@media (max-width:300px){.gains ul{grid-template-columns:minmax(0,1fr)}}

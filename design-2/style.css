@@ -357,3 +357,9 @@ main :is(p,a,li,h1,h2,h3,label){overflow-wrap:break-word}main a[href^="mailto"]{
   .steps figure{flex:1 1 100%!important}.look-head{flex-wrap:wrap}main :is(h1,h2,h3){hyphens:auto}
 }
 @media (max-width:230px){html{font-size:80%}}
+
+/* pageant logo, and three links on each side of it */
+.nav-logo img{width:7.6rem}body>footer img{width:12rem}
+@media (min-width:1001px){.nav-logo img{width:10rem}.nav nav a:nth-child(3){margin-right:auto}.nav nav a:nth-child(4){margin-right:0}}
+@media (max-width:340px){.nav-logo img{width:4.6rem}}
+body>footer a{overflow-wrap:anywhere}
