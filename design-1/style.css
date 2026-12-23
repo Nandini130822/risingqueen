@@ -317,3 +317,15 @@ main :is(p,a,li,h1,h2,h3,label){overflow-wrap:break-word}main a[href^="mailto"]{
 }
 @media (max-width:230px){html{font-size:80%}}
 .crowns b{margin-bottom:1rem}
+
+/* pageant logo, journey and what she takes home */
+.nav-logo img{width:9.5rem}body>footer img{width:12rem}
+@media (max-width:760px){.nav-logo img{width:7.6rem}}
+@media (max-width:340px){.nav-logo img{width:4.6rem}}
+body>footer a,.join address a{overflow-wrap:anywhere}.note a{color:inherit}
+.mentor ol{list-style:none;padding:0;margin:1.75rem 0 2.25rem}.mentor ol li{padding:.85rem 0;border-top:1px solid var(--line);color:var(--soft)}.mentor ol b{display:block;font:400 1.35rem/1.35 Gilda,serif;color:var(--ink)}
+.gains{padding:clamp(4rem,7vw,7.5rem) var(--pad)}.gains h2{margin-bottom:clamp(1.5rem,2.6vw,2.75rem)}
+.gains ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}.gains li{border-top:1px solid var(--garnet);padding-top:1rem}.gains h3{font-size:clamp(1.35rem,1.8vw,1.8rem);margin-bottom:.35rem}.gains p{color:var(--soft)}
+@media (max-width:760px){.gains ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}}
+@media (max-width:300px){.gains ul{grid-template-columns:minmax(0,1fr)}}
+dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9}dialog.film .close{bottom:auto;top:.6rem}

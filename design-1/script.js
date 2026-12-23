@@ -26,12 +26,16 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);fra
 // Neha's invitation plays from the official Instagram post, loaded only on request
 const reel=$('#reel'),slot=$('#reel div');
 if(reel){
+  document.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>{
+    slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="The Rising Queen of India, Season 1 highlights" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    reel.classList.add('film');reel.showModal();
+  });
   document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>{
     slot.innerHTML=`<iframe src="https://www.instagram.com/reel/${b.dataset.reel}/embed/" title="Neha Dhupia's invitation on Instagram" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
     reel.showModal();
   });
   reel.onclick=e=>{if(e.target===reel||e.target.closest('.close'))reel.close()};
-  reel.onclose=()=>{slot.innerHTML=''};
+  reel.onclose=()=>{slot.innerHTML='';reel.classList.remove('film')};
 }
 
 // runway photographs
@@ -43,24 +47,9 @@ document.querySelectorAll('form[data-next]').forEach(f=>f.onsubmit=e=>{e.prevent
 for(const k of ['cat','want'])document.querySelectorAll(`input[name=${k}]`).forEach(i=>{if(i.value===q.get(k))i.checked=true});
 document.querySelectorAll('[data-award]').forEach(a=>a.addEventListener('click',()=>{$('select[name=award]').value=a.dataset.award}));
 
-// checkout: the pageant entry by default, or the book
-const till=$('.till');
-if(till){
-  const ship=$('.ship'),book=q.get('item')==='book';
-  ship.hidden=!book;ship.querySelectorAll('input,textarea').forEach(i=>i.disabled=!book);
-  if(book){
-    $('#t-img').src='assets/img/book.webp';$('#t-img').className='cover';
-    $('#t-name').textContent='How to Make 6 Figure Income From Your Smartphone';
-    $('#t-note').textContent='Book and video book, by Supreet Batra';
-    $('#t-total').textContent='To be added';$('#t-sub').textContent='';
-    $('.till form').dataset.next='thank-you.html?for=book';
-  }
-}
-
 // thank-you messages
 const yes={
   season2:['Your crown awaits.','Your registration is in. Our team will call you with the Season 2 audition dates.','Your reference number will appear here.'],
-  book:['It’s on its way.','Thank you for your order. Your book will be delivered soon. For any question, call Supreet Batra on 85859 56860.','Your order number will appear here.'],
   awards:['She’ll be proud.','Your nomination is in. Our team will review it and get in touch.']
 }[q.get('for')];
 if(yes&&$('#y-h')){$('#y-h').textContent=yes[0];$('#y-p').textContent=yes[1];if(yes[2]){$('#y-r').textContent=yes[2];$('#y-r').hidden=false}}
