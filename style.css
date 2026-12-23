@@ -435,3 +435,5 @@ h1,h2,h3,.statement,blockquote,dt{font-weight:500;letter-spacing:-.005em}
 body>footer{border-top:1px solid var(--line)}
 /* Cormorant sits larger on its line, so headings need more leading */
 :is(h1,h2):not(#_):not(.b-hero *){line-height:1.13}
+/* more air between sections */
+:root{--gap:clamp(3rem,5.6vw,6rem)}

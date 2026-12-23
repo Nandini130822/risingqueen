@@ -286,3 +286,6 @@ main h2:not(#_){font-size:clamp(1.9rem,3.4vw,3.7rem)}
   .invite .mid figure{aspect-ratio:auto;flex:1;min-height:0}
   .invite .wide{height:auto;min-height:0}
 }
+/* more air between sections */
+:root{--gap:clamp(3rem,5.6vw,6rem)}
+@media (min-width:761px){.tribute{margin-bottom:var(--gap)}}
