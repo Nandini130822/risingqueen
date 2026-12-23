@@ -1,0 +1,79 @@
+const $=s=>document.querySelector(s);
+const nav=$('#nav'),burger=$('.burger'),stage=$('.stage'),photo=$('.stage-pin'),inner=document.body.classList.contains('inner');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+// menu
+const setMenu=o=>{nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+burger.onclick=()=>setMenu(!nav.classList.contains('open'));
+$('#menu').onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+// scroll: nav state, and a slow settle on the finale photograph
+let last=0,queued=false;
+function frame(){
+  queued=false;
+  const y=scrollY;
+  nav.classList.toggle('solid',y>40||inner);
+  if(Math.abs(y-last)>6){nav.classList.toggle('away',y>last&&y>innerHeight*.6);last=y}
+  if(calm.matches)return;
+  if(!stage)return;
+  const r=stage.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)return;
+  photo.style.setProperty('--k',Math.min(1,Math.max(0,r.top/innerHeight)).toFixed(4));
+}
+const ask=()=>{if(!queued){queued=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);frame();
+
+// Neha's invitation plays from the official Instagram post, loaded only on request
+const reel=$('#reel'),slot=$('#reel div');
+if(reel){
+  document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>{
+    slot.innerHTML=`<iframe src="https://www.instagram.com/reel/${b.dataset.reel}/embed/" title="Neha Dhupia's invitation on Instagram" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
+    reel.showModal();
+  });
+  reel.onclick=e=>{if(e.target===reel||e.target.closest('.close'))reel.close()};
+  reel.onclose=()=>{slot.innerHTML=''};
+}
+
+// forms: front end only. Replace the body of onsubmit with the API call, then go to data-next.
+const q=new URLSearchParams(location.search);
+document.querySelectorAll('form[data-next]').forEach(f=>f.onsubmit=e=>{e.preventDefault();location.href=f.dataset.next});
+for(const k of ['cat','want'])document.querySelectorAll(`input[name=${k}]`).forEach(i=>{if(i.value===q.get(k))i.checked=true});
+document.querySelectorAll('[data-award]').forEach(a=>a.addEventListener('click',()=>{$('select[name=award]').value=a.dataset.award}));
+
+// checkout: the pageant entry by default, or the book
+const till=$('.till');
+if(till){
+  const ship=$('.ship'),book=q.get('item')==='book';
+  ship.hidden=!book;ship.querySelectorAll('input,textarea').forEach(i=>i.disabled=!book);
+  if(book){
+    $('#t-img').src='assets/img/book.webp';$('#t-img').className='cover';
+    $('#t-name').textContent='How to Make 6 Figure Income From Your Smartphone';
+    $('#t-note').textContent='Book and video book, by Supreet Batra';
+    $('#t-total').textContent='To be added';$('#t-sub').textContent='';
+    $('.till form').dataset.next='thank-you.html?for=book';
+  }
+}
+
+// thank-you messages
+const yes={
+  season2:['Your crown awaits.','Your registration is in. Our team will call you with the Season 2 audition dates.','Your reference number will appear here.'],
+  book:['It’s on its way.','Thank you for your order. Your book will be delivered soon. For any question, call Supreet Batra on 85859 56860.','Your order number will appear here.'],
+  awards:['She’ll be proud.','Your nomination is in. Our team will review it and get in touch.']
+}[q.get('for')];
+if(yes&&$('#y-h')){$('#y-h').textContent=yes[0];$('#y-p').textContent=yes[1];if(yes[2]){$('#y-r').textContent=yes[2];$('#y-r').hidden=false}}
+
+// gallery: filters and full-screen view
+const light=$('#light');
+if(light){
+  const all=[...document.querySelectorAll('.wall button')],big=light.querySelector('img'),cap=light.querySelector('figcaption');let at=0;
+  const shown=()=>all.filter(b=>!b.hidden);
+  const show=n=>{const l=shown();at=(n+l.length)%l.length;const i=l[at].querySelector('img');big.src=i.src;big.alt=i.alt;cap.textContent=l[at].dataset.c};
+  all.forEach(b=>b.onclick=()=>{show(shown().indexOf(b));light.showModal()});
+  document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    all.forEach(x=>x.hidden=!!b.dataset.f&&x.dataset.k!==b.dataset.f);
+  });
+  light.onclick=e=>{const s=e.target.closest('.step');if(s)show(at+ +s.dataset.s);else if(e.target.closest('.close')||e.target.tagName!=='IMG')light.close()};
+  light.onkeydown=e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)};
+}

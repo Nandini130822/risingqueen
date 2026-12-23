@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising Queens | Two designs</title>
+<link rel="icon" href="design-2/assets/img/favicon.png">
+<style>
+@font-face{font-family:Gilda;src:url(design-2/assets/fonts/gilda.woff2)}
+@font-face{font-family:Jost;src:url(design-2/assets/fonts/jost.woff2);font-weight:400 600}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.6 Jost,sans-serif;color:#1D1512;background:#fff;padding:clamp(1.25rem,2.5vw,2.25rem) clamp(1.25rem,6vw,6rem) 3rem;max-width:102rem;margin:auto}
+header{display:flex;align-items:center;gap:1.25rem;margin-bottom:clamp(1.25rem,2.4vw,2.25rem)}header img{width:72px;height:auto}
+h1,h2{font-family:Gilda,Georgia,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(1.7rem,3.2vw,3rem)}h2{font-size:clamp(1.5rem,2.1vw,2.1rem)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,2.5vw,2.5rem)}
+a{color:inherit;text-decoration:none;display:block}
+.shot{position:relative;aspect-ratio:1366/860;overflow:hidden;border:1px solid #1D151233;transition:border-color .3s}
+iframe{position:absolute;top:0;left:0;width:1366px;height:860px;border:0;pointer-events:none;transform-origin:0 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1.1rem}
+.foot span{flex:none;background:#1D1512;color:#fff;border:1px solid #1D1512;padding:.8rem 1.4rem;line-height:1;font-weight:500;transition:.3s}
+a:hover .shot{border-color:#1D1512}a:hover span{background:#fff;color:#1D1512}
+a:focus-visible{outline:2px solid #1D1512;outline-offset:6px}
+@media (max-width:760px){main{grid-template-columns:1fr;gap:2rem}}
+</style>
+</head>
+<body>
+<header><img src="design-2/assets/img/logo.webp" width="600" height="591" alt="Rising Queens"><h1>Two designs for your new website</h1></header>
+<main>
+  <a href="design-1/index.html"><div class="shot"><iframe src="design-1/index.html" tabindex="-1" aria-hidden="true" title="Preview of design 1"></iframe></div><div class="foot"><h2>Design 1</h2><span>Open</span></div></a>
+  <a href="design-2/index.html"><div class="shot"><iframe src="design-2/index.html" tabindex="-1" aria-hidden="true" title="Preview of design 2"></iframe></div><div class="foot"><h2>Design 2</h2><span>Open</span></div></a>
+</main>
+<script>const fit=()=>document.querySelectorAll('.shot').forEach(s=>s.firstChild.style.transform=`scale(${s.clientWidth/1366})`);fit();addEventListener('resize',fit)</script>
+</body>
+</html>
