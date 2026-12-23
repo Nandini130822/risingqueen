@@ -125,3 +125,17 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
 .gains ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}.gains li{border-top:1px solid var(--ink);padding-top:1rem}.gains h3{font-size:clamp(1.35rem,1.8vw,1.8rem);margin-bottom:.35rem}.gains p{color:var(--soft)}
 @media (max-width:760px){.gains ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}}
 @media (max-width:300px){.gains ul{grid-template-columns:minmax(0,1fr)}}
+/* hero: words sit straight on the photograph, over a soft shade of its own plum */
+.b-hero{display:grid;position:relative}
+.b-hero>img,.b-hero::after,.b-hero>.b-copy{grid-area:1/1}
+.b-hero::after{content:"";background:linear-gradient(90deg,rgba(58,18,52,.78),rgba(58,18,52,.5) 40%,rgba(58,18,52,0) 66%)}
+.b-hero>.b-copy{z-index:1;align-self:center;max-width:58%;margin:0;padding:2rem 0 2rem var(--pad);background:none;color:#fff;display:block}
+.b-hero .b-copy p{color:#fff;margin:1.25rem 0 2rem;max-width:34ch}
+.b-hero .btn{background:#fff;color:var(--ink);border-color:#fff}
+@media (max-width:760px){
+  .b-hero>img{height:clamp(30rem,calc(100svh - var(--bar)),46rem);aspect-ratio:auto;object-fit:cover;object-position:92% 0}
+  .b-hero::after{background:linear-gradient(0deg,rgba(58,18,52,.92),rgba(58,18,52,.72) 38%,rgba(58,18,52,0) 64%)}
+  .b-hero>.b-copy{align-self:end;max-width:none;padding:0 var(--pad) 2rem}
+  .b-hero .b-copy p{margin:.75rem 0 1.25rem}
+}
+.b-hero .b-copy>div{display:block}
