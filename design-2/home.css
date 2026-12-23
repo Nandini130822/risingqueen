@@ -213,3 +213,20 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
 @media (min-width:761px) and (max-width:1200px){.b-form{grid-template-columns:minmax(0,1fr)}.b-form>div{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;justify-content:space-between}.b-form address{margin:0;display:flex;flex-wrap:wrap;gap:.5rem 2rem}}
 .fee-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem clamp(1.25rem,2.4vw,2.25rem)}.fee-row .fee{color:var(--soft)}
 .b-hero .b-copy p.small{margin:1.4rem 0 0;font-size:.9rem;color:#ffffffd9;max-width:32ch;line-height:1.5}
+
+/* runway banner: full width, text straight on the photograph */
+.lx-ban{position:relative;display:grid;margin-bottom:var(--gap);color:#fff}
+.lx-ban>img,.lx-ban:after,.lx-ban>div{grid-area:1/1}
+.lx-ban>img{width:100%;height:clamp(28rem,90svh,50vw);object-fit:cover;object-position:100% 12%}
+.lx-ban:after{content:"";pointer-events:none;background:linear-gradient(90deg,rgba(34,14,6,.84),rgba(34,14,6,.5) 36%,rgba(34,14,6,0) 60%)}
+.lx-ban>div{z-index:1;align-self:center;padding:2rem var(--pad);max-width:62%}
+.lx-ban h2{font-size:clamp(2.6rem,6.6vw,7.2rem);line-height:1.03}
+.lx-ban h2:before{content:"";display:block;width:4rem;height:1px;background:#E6C98F;margin-bottom:clamp(1.25rem,2.2vw,2.25rem)}
+.lx-ban p{margin:1.5rem 0 2.1rem;max-width:26ch;font-size:clamp(1.1rem,1.5vw,1.45rem);color:#fff}
+.lx-ban .btn{background-color:#fff;border-color:#fff;color:var(--ink)}
+@media (max-width:760px){
+  .lx-ban>img{height:clamp(32rem,92svh,46rem);object-position:84% 0}
+  .lx-ban:after{background:linear-gradient(0deg,rgba(34,14,6,.92),rgba(34,14,6,.6) 30%,rgba(34,14,6,0) 56%)}
+  .lx-ban>div{align-self:end;max-width:none;padding:0 var(--pad) 2rem}.lx-ban h2{font-size:clamp(2.2rem,11.5vw,4rem)}.lx-ban p{margin:.9rem 0 1.4rem}
+}
+.tribute{background:#fff;padding-top:0;padding-bottom:0}
