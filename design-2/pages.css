@@ -1,0 +1,83 @@
+/* inner pages: the same photo wall as the home page and gallery */
+.inner .top{padding-top:clamp(1.25rem,2.6vw,2.75rem)}
+.inner h1{font-size:clamp(2.6rem,4.7vw,5rem);line-height:1.08}
+.inner .mosaic h2{font-size:clamp(1.9rem,3.2vw,3.3rem);line-height:1.15}
+.inner .mosaic h3{font-size:clamp(1.4rem,1.9vw,1.95rem)}
+.inner .mosaic .lede{max-width:46ch}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flank{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.flank>.m-text:not(:first-child),.flank>form{padding:0 clamp(0rem,2vw,2rem)}
+.side{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}.side.flip{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+.side,.flank{column-gap:clamp(1.25rem,3vw,3rem)}
+.side{grid-auto-rows:minmax(31vw,auto)}.side>.m-text{justify-content:center}.side .m-text>.lines{margin-top:0}
+@media (max-width:1250px) and (min-width:1001px){.flank{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}}
+.mosaic .m-text>.lines{margin-top:auto}
+.middle{justify-content:center}
+.duo>.m-text:last-child{padding-left:clamp(0rem,1.5vw,1.5rem)}
+
+/* photographs */
+.fill{height:0;min-height:100%;overflow:hidden}
+.tall{overflow:hidden}
+.stack{display:flex;flex-direction:column;gap:var(--gut);min-width:0}
+.grow{flex:1 1 0;min-height:14rem;position:relative;overflow:hidden}.mosaic .grow img{position:absolute;inset:0}
+.pairup{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}
+.mosaic .p23 img{height:auto;aspect-ratio:2/3}.mosaic .r32 img{height:auto;aspect-ratio:3/2}
+.full{grid-column:1/-1}.mosaic .full img{height:auto;aspect-ratio:1599/800;object-position:50% 70%}
+.plate{background:var(--tint);display:grid;place-items:center;padding:clamp(1.5rem,3vw,3rem)}.mosaic .plate img{width:auto;height:min(74svh,36rem);object-fit:contain}
+.mosaic .high img{object-position:50% 0}.mosaic .pics img{object-position:55% 0}
+
+/* words */
+.lines{list-style:none;padding:0;width:100%;border-bottom:1px solid var(--line)}
+.lines>*{border-top:1px solid var(--line);padding:1rem 0;line-height:1.5}
+.lines dt{font-size:clamp(1.2rem,1.5vw,1.5rem);line-height:1.3}.lines dd{color:var(--soft)}
+.head{align-items:end;row-gap:clamp(1rem,2vw,2rem)}
+.plain{row-gap:clamp(1.5rem,2.6vw,2.75rem)}.plain>:not(h2):not(.fine){border-top:1px solid var(--ink);padding-top:1rem}.plain h3{margin-bottom:.45rem}.plain p{color:var(--soft)}
+.fine{grid-column:2/-1;font-size:.95rem}
+.honour a{text-decoration:none;transition:color .3s,border-color .3s}.honour a:hover{color:var(--accent);border-color:var(--accent)!important}
+
+/* forms */
+.flank>form{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem clamp(1rem,1.6vw,1.6rem);align-content:start}
+.flank>form>:is(h1,h2,.lede,.full,fieldset,.note,label:has(textarea)),.talk>form>label{grid-column:1/-1}
+.flank>form h1{font-size:clamp(2.4rem,4.1vw,4.4rem)}
+.flank>form .btn{justify-self:start}
+.inner form .pick span{padding:.9rem 1rem}
+.desk{border-top:1px solid var(--line);padding-top:1rem;width:100%}.inner .mosaic .desk h2{font-size:clamp(1.35rem,1.7vw,1.75rem)}.desk p{color:var(--soft);margin-bottom:.4rem}.desk a{display:block;width:fit-content;max-width:100%;padding:.25rem 0}
+.talk>.m-text{justify-content:space-between;gap:1.25rem}
+.inner .till{min-height:0}.inner .till form{padding:0 clamp(0rem,3vw,3rem) 0 0}
+.inner .till aside{background:none;padding:0;grid-template-columns:1fr 1fr;gap:clamp(1rem,2vw,2rem);align-items:end;align-content:stretch}
+.inner .till aside img{height:auto;aspect-ratio:2/3}.inner .till aside h2{font-size:clamp(1.5rem,2vw,2.1rem)}
+.thanks>.m-text{min-height:clamp(30rem,calc(100svh - var(--bar) - 4rem),42rem);align-items:center;text-align:center}.thanks .actions{justify-content:center}.thanks .ref{margin:0}.thanks .note{margin-top:1rem}
+
+/* terms */
+.legal2 .m-text h1{font-size:clamp(2.2rem,3.3vw,3.5rem)}.law{grid-column:span 1}.legal2{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.5fr));column-gap:clamp(1.5rem,3.5vw,3.5rem)}
+.inner .law h2{font-size:clamp(1.5rem,2.1vw,2.2rem);margin-bottom:1rem}.law ul{list-style:none;padding:0}.law li{border-top:1px solid var(--line);padding:.85rem 0}
+
+@media (max-width:1000px){
+  .flank{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flank>.m-text,.flank>form{grid-column:1/-1;order:-1}.flank>.m-text:not(:first-child),.flank>form{padding:0}
+  .flank>figure{height:auto;min-height:0;position:static}.mosaic.flank>figure img{height:auto;max-height:none;aspect-ratio:3/4}
+  .pics .grow{flex:none;aspect-ratio:3/4;min-height:0}.pics .grow+.grow{display:none}
+  .side{grid-auto-rows:auto}
+  .side,.side.flip{grid-template-columns:minmax(0,1fr)}.side>figure{height:auto;min-height:0}.mosaic.side>figure img{height:auto;aspect-ratio:16/10}.side:not(.top) .m-text{order:-1}
+  .inner .four{grid-template-columns:repeat(3,minmax(0,1fr))}.four>.m-text,.plain>h2,.fine{grid-column:1/-1}
+  .inner .legal2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .talk{grid-template-columns:minmax(0,1fr)}.talk .m-text{order:-2}.mosaic.talk>figure{display:none}
+}
+@media (max-width:760px){
+  .duo,.inner .legal2,.inner .plain{grid-template-columns:minmax(0,1fr)}
+  .inner h1{font-size:clamp(2.4rem,11.5vw,4rem)}.inner .mosaic h2{font-size:clamp(1.8rem,8.4vw,3rem)}
+  .duo>.m-text:last-child{padding:0}
+  .duo>.fill{height:auto;min-height:0}.mosaic.duo>.fill img{height:auto;aspect-ratio:1/1}
+  .stack .m-text{padding-bottom:.5rem}.grow{flex:none;aspect-ratio:4/3;min-height:0}.pairup .grow{aspect-ratio:3/4}
+  .mosaic.duo>.tall img{height:auto;aspect-ratio:1/1.1}
+  .plate{padding:2rem}.mosaic .plate img{height:auto;width:min(62%,16rem)}
+  .inner .four:not(.plain):not(.legal2){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .four:not(.plain)>figure:last-child{grid-column:1/-1}.mosaic.four:not(.plain)>figure:last-child img{aspect-ratio:1/1}
+  .mosaic .full img{aspect-ratio:3/2}
+  .flank>.stack:not(.pics){grid-column:1/-1}.flank:has(>figure+form+.stack)>figure{grid-column:1/-1}
+  .inner .till form{padding:0}.thanks>.m-text{min-height:0;padding:2rem 0}
+}
+@media (max-width:480px){.flank>form,.flank>form .grid{grid-template-columns:minmax(0,1fr)}.inner .till aside{grid-template-columns:7rem 1fr;align-items:start}}
+@media (max-width:300px){.inner .pick span{padding:.8rem}.pairup,.inner .four:not(.plain):not(.legal2){grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1001px) and (max-width:1100px){.flank>.m-text:not(:first-child),.flank>form{padding:0}.flank{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}.inner .flank{column-gap:1.25rem}}
+@media (max-width:300px){.inner .till aside{grid-template-columns:minmax(0,1fr)}.inner .till aside img{max-width:9rem}}

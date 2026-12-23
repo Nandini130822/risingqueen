@@ -10,6 +10,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/gilda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,12 +26,12 @@
     <a href="book.html">Book</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <a class="btn nav-cta" href="register.html">Register</a>
+  <a class="btn nav-cta" href="register.html">Book now</a>
   <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
 </header>
 
 <main id="main">
-<section class="till">
+<section class="mosaic duo top till">
   <form data-next="thank-you.html?for=season2"><h1>Review and pay</h1>
     <div class="full grid ship" hidden><label>Full name<input name="name" autocomplete="name" required></label><label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9+ ]{10,15}" required></label><label class="full">Delivery address<textarea name="address" rows="3" autocomplete="street-address" required></textarea></label><label>City<input name="city" autocomplete="address-level2" required></label><label>PIN code<input name="pin" inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code" required></label></div>
     <fieldset class="full pick"><legend>Pay with</legend><label><input type="radio" name="pay" value="upi" checked><span><b>UPI</b>Any UPI app</span></label><label><input type="radio" name="pay" value="card"><span><b>Card</b>Credit or debit</span></label><label><input type="radio" name="pay" value="bank"><span><b>Net banking</b>And wallets</span></label></fieldset>

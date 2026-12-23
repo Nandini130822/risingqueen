@@ -10,6 +10,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/gilda.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="pages.css">
 </head>
 <body class="inner">
 <a class="skip" href="#main">Skip to content</a>
@@ -24,14 +26,14 @@
     <a href="book.html">Book</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <a class="btn nav-cta" href="register.html" aria-current="page">Register</a>
+  <a class="btn nav-cta" href="register.html" aria-current="page">Book now</a>
   <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i></i><i></i></button>
 </header>
 
 <main id="main">
-<section class="apply">
-  <aside><img src="assets/stage/queen.webp" width="880" height="1800" fetchpriority="high" alt="Manika Vishwakarma, Miss Universe India 2025, in her crown at the Season 1 finale"></aside>
-  <form data-next="checkout.html?item=season2"><h1>Apply for the crown</h1><p class="lede full">Season 2 of The Rising Queen of India. It takes about two minutes.</p>
+<section class="mosaic flank top">
+  <div class="stack pics"><figure class="grow"><img fetchpriority="high" src="assets/stage/queen.webp" width="880" height="1800" alt="Manika Vishwakarma, Miss Universe India 2025, in her crown at the Season 1 finale"></figure><figure class="grow"><img loading="lazy" src="assets/pageant/bridal-1.webp" width="1000" height="1500" alt="A finalist in a maroon and gold lehenga"></figure></div>
+  <form data-next="checkout.html?item=season2"><h1>Book your place</h1><p class="lede full">Season 2 of The Rising Queen of India. It takes about two minutes.</p>
     <fieldset class="full pick"><legend>Choose your category</legend><label><input type="radio" name="cat" value="Rising" required><span><b>Rising</b>Fresh beginnings and ambition</span></label><label><input type="radio" name="cat" value="Radiant" required><span><b>Radiant</b>Confidence, charm and grace</span></label><label><input type="radio" name="cat" value="Legacy" required><span><b>Legacy</b>Timeless strength and experience</span></label></fieldset>
     <label>Full name<input name="name" autocomplete="name" required></label><label>Age<input name="age" type="number" min="18" max="99" inputmode="numeric" required></label>
     <label>Mobile<input name="mobile" type="tel" autocomplete="tel" inputmode="numeric" pattern="[0-9+ ]{10,15}" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label>
@@ -44,8 +46,12 @@
     <label class="full tick"><input type="checkbox" name="consent" required><span>My details are correct, and the team may contact me by phone, WhatsApp and email. I accept the <a href="terms.html">terms and privacy policy</a>.</span></label>
     <div class="full pay"><p><b>₹4,999</b>Registration fee, inclusive of GST. Non-refundable.</p><button class="btn">Continue to payment</button></div><p class="note">Design preview: nothing you enter is sent to anyone.</p>
   </form>
+  <div class="stack pics"><figure class="grow"><img fetchpriority="high" src="assets/stage/cape.webp" width="1400" height="2580" alt="A finalist in a midnight blue sequinned gown and cape"></figure><figure class="grow"><img loading="lazy" src="assets/pageant/hero.webp" width="1500" height="2250" alt="A finalist in an ivory and gold sari and veil"></figure></div>
 </section>
-<section class="story"><h2>What happens next</h2><ol class="path"><li><b>Register</b>Fill in your details and pay the fee online.</li><li><b>Audition</b>In your city, or by video.</li><li><b>Train</b>Shortlisted queens join the grooming bootcamp.</li><li><b>Walk</b>Take the stage at the Season 2 grand finale.</li></ol></section>
+<section class="mosaic side">
+  <figure class="fill"><img loading="lazy" src="assets/pageant/finalists.webp" width="1600" height="1067" alt="Season 1 finalists together on stage"></figure>
+  <div class="m-text"><h2>What happens next</h2><dl class="lines"><div><dt>Register</dt><dd>Fill in your details and pay the fee online.</dd></div><div><dt>Audition</dt><dd>In your city, or by video.</dd></div><div><dt>Train</dt><dd>Shortlisted queens join the grooming bootcamp.</dd></div><div><dt>Walk</dt><dd>Take the stage at the Season 2 grand finale.</dd></div></dl></div>
+</section>
 </main>
 
 <footer>

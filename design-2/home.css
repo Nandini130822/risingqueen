@@ -1,5 +1,6 @@
-/* home page: one photo wall, built on the gallery's four columns, with the words set as tiles between the photographs */
-.mosaic,.said,.note{--u:calc((100% - 3*var(--gut))/4);padding:0 var(--pad);margin-bottom:var(--gap)}
+/* photo wall system: home and inner pages (the gallery keeps its own tighter wall) */
+:root{--gap:clamp(4.25rem,8vw,8.5rem);--gut:clamp(1rem,2vw,2rem)}
+.mosaic,.said,main>.note{--u:calc((100% - 3*var(--gut))/4);padding:0 var(--pad);margin-bottom:var(--gap)}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
 .mosaic figure{margin:0}.mosaic figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform 1.1s var(--ease)}
 .col,.mid{display:flex;flex-direction:column;gap:var(--gut);min-width:0}.mid,.wide{grid-column:span 2}.three{grid-column:span 3}
@@ -11,15 +12,14 @@ figcaption{margin-top:.6rem}
 /* opening wall */
 .open{padding-top:calc(var(--bar) + var(--gut));margin-bottom:0}
 .open figure{overflow:hidden}
-.open .col figure:last-child,.open .mid figure{flex:1 1 0;min-height:0}
-.open .col figure:first-child{flex:none}
+.open>figure{height:0;min-height:100%}.open>figure img{object-position:55% 0}
 .open .mid{min-height:0}.open .mid figure{flex:none}
-.open .mid figure{aspect-ratio:1080/1060}.open .mid img{object-position:50% 100%}.open .actions{justify-content:center}
+.open .mid figure{aspect-ratio:1080/800}.open .mid img{object-position:50% 55%}.open .actions{justify-content:center}
 .open .m-text{align-items:center;text-align:center;padding:0 0 clamp(.5rem,1vw,1.25rem);gap:.9rem}
 .open h1{font-size:clamp(2.6rem,4.5vw,4.8rem);line-height:1.06}
 .open p{max-width:44ch}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center}
-.note{font-size:.95rem;color:var(--soft);padding-top:.9rem;max-width:none}
+main>.note{font-size:.95rem;color:var(--soft);padding-top:.9rem;max-width:none}
 
 /* invitation */
 .invite .mid{justify-content:space-between}
@@ -31,7 +31,8 @@ figcaption{margin-top:.6rem}
 .m-crowns .m-text{gap:1.25rem}.small{font-size:.95rem;color:var(--soft);margin-top:auto}
 .m-crown,.bookcard{text-decoration:none;display:flex;flex-direction:column}
 .m-crown figure{aspect-ratio:2/3;overflow:hidden;margin-bottom:1rem}.m-crown h3{font-size:clamp(1.4rem,1.9vw,1.95rem);margin-bottom:.3rem}.m-crown p{color:var(--soft);margin-bottom:.7rem;line-height:1.55}
-.m-crown span,.bookcard span{margin-top:auto;align-self:flex-start;font-weight:500;border-bottom:1px solid;padding-bottom:.1rem}
+.m-crown span{margin-top:auto;align-self:stretch;text-align:center;border:1px solid var(--ink);font-weight:500;line-height:1;padding:1rem 1.35rem;transition:background .3s,color .3s}.m-crown:hover span{background:var(--ink);color:#fff}
+.bookcard span{margin-top:auto;align-self:flex-start;font-weight:500;border-bottom:1px solid;padding-bottom:.1rem}
 
 /* the way in */
 .way .three{height:0;min-height:100%}.way .three img{object-position:50% 60%}
@@ -45,7 +46,7 @@ figcaption{margin-top:.6rem}
 .trips h3{font-size:clamp(1.5rem,1.9vw,1.95rem)}.trips .m-text{gap:.9rem}
 .trips .col .btn{margin-top:.3rem}
 .pair2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gut)}.mosaic .pair2 img{height:auto;aspect-ratio:4/5}
-.trips figure img{height:auto}.trips .mid>figure img{aspect-ratio:1620/1050;object-position:50%}.trips .fill{flex:1 1 0;display:flex;flex-direction:column;min-height:16rem}.trips .fill img{flex:1 1 0;min-height:0;object-position:50% 45%}
+.trips figure img{height:auto}.trips .mid>figure{flex:1;display:flex;flex-direction:column}.trips .col:first-child figure{flex:1;min-height:0}.trips .col:first-child figure img{height:100%}.trips .mid>figure img{flex:1;aspect-ratio:1620/1050;object-position:50%}.trips .fill{flex:1 1 0;display:flex;flex-direction:column;min-height:16rem}.trips .fill img{flex:1 1 0;min-height:0;object-position:50% 45%}
 .trips ul{list-style:none;padding:0}.trips ul li{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 1rem;border-top:1px solid var(--line);padding:.7rem 0;font-size:1rem}.trips .col:last-child{justify-content:space-between}
 
 /* book and questions */
@@ -73,7 +74,7 @@ figcaption{margin-top:.6rem}
 }
 @media (max-width:760px){
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .open .col figure:first-child,.open .col figure:last-child{flex:none;aspect-ratio:2/3}
+  .open>figure{height:auto;min-height:0;aspect-ratio:2/3}
   .open .mid{order:-1}.open .m-text{align-items:flex-start;text-align:left}.open h1{font-size:13vw}.open .actions{justify-content:flex-start}
   .invite .mid{display:contents}.invite .m-text{grid-column:1/-1}.invite .mid figure{order:3;grid-column:1/-1}.invite .wide{height:auto;min-height:0;aspect-ratio:4/5}
   .invite .m-text h2,.closing .mid>h2{font-size:10.6vw}.m-text h2,.mid>h2{font-size:9vw}
@@ -83,3 +84,15 @@ figcaption{margin-top:.6rem}
   .help{grid-template-columns:1fr;row-gap:2.5rem}.help .mid{grid-column:auto;order:-1}
   .closing .mid{order:-1;padding:0}.closing>figure{height:auto;min-height:0;aspect-ratio:2/3}
 }
+
+.steps3{list-style:none;counter-reset:s;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);color:var(--soft)}
+.steps3 li{counter-increment:s;border-top:1px solid var(--line);padding-top:1.1rem}
+.steps3 b{display:block;font:400 clamp(1.3rem,1.7vw,1.6rem)/1.3 Gilda,serif;color:var(--ink);margin-bottom:.25rem}.steps3 b:before{content:counter(s) ". "}
+@media (max-width:760px){.steps3{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
+
+/* booking */
+#booking{scroll-margin-top:calc(var(--bar) + 1.5rem);row-gap:clamp(2rem,3.4vw,3.5rem)}
+.m-crowns .steps3{grid-column:1/-1}.m-crowns>.small{grid-column:1/-1;margin:-.75rem 0 0}
+.fee b{display:block;font:400 clamp(2.2rem,3.2vw,3.1rem)/1.15 Gilda,serif;margin-bottom:.35rem}.m-text>.fee{color:var(--soft)}.fee b{color:var(--ink)}
+@media (min-width:1001px){.m-crowns>.m-text{justify-content:center}.m-crowns .steps3{grid-column:2/-1}.m-crowns>.small{grid-column:1;order:1;margin:0;padding-top:1.1rem}.m-crowns .steps3{order:2}}
+@media (min-width:761px) and (max-width:1000px){.closing{grid-template-columns:repeat(2,minmax(0,1fr))}.closing .mid{order:-1;padding:0}.closing>figure{height:auto;min-height:0;aspect-ratio:4/5}}
