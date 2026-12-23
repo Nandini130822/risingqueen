@@ -316,3 +316,4 @@ main :is(p,a,li,h1,h2,h3,label){overflow-wrap:break-word}main a[href^="mailto"]{
   .steps figure{flex:1 1 100%!important}.look-head{flex-wrap:wrap}main :is(h1,h2,h3){hyphens:auto}
 }
 @media (max-width:230px){html{font-size:80%}}
+.crowns b{margin-bottom:1rem}

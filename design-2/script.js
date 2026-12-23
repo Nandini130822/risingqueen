@@ -27,12 +27,16 @@ addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);fra
 // Neha's invitation plays from the official Instagram post, loaded only on request
 const reel=$('#reel'),slot=$('#reel div');
 if(reel){
+  document.querySelectorAll('[data-yt]').forEach(b=>b.onclick=()=>{
+    slot.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0" title="The Rising Queen of India, Season 1 highlights" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    reel.classList.add('film');reel.showModal();
+  });
   document.querySelectorAll('[data-reel]').forEach(b=>b.onclick=()=>{
     slot.innerHTML=`<iframe src="https://www.instagram.com/reel/${b.dataset.reel}/embed/" title="Neha Dhupia's invitation on Instagram" allow="autoplay; encrypted-media; fullscreen"></iframe>`;
     reel.showModal();
   });
   reel.onclick=e=>{if(e.target===reel||e.target.closest('.close'))reel.close()};
-  reel.onclose=()=>{slot.innerHTML=''};
+  reel.onclose=()=>{slot.innerHTML='';reel.classList.remove('film')};
 }
 
 // forms: front end only. Replace the body of onsubmit with the API call, then go to data-next.
