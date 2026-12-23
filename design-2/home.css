@@ -230,3 +230,16 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
   .lx-ban>div{align-self:end;max-width:none;padding:0 var(--pad) 2rem}.lx-ban h2{font-size:clamp(2.2rem,11.5vw,4rem)}.lx-ban p{margin:.9rem 0 1.4rem}
 }
 .tribute{background:#fff;padding-top:0;padding-bottom:0}
+
+/* booking column runs the full height of the cards; cards get a soft corner */
+.m-crowns .m-text>div{display:grid;gap:1rem;justify-items:start}.m-crowns .m-text>div>p:not(.small):not(.fee){color:var(--soft);max-width:22ch}
+.m-crowns .m-text .small{margin:0}
+.m-crown figure{border-radius:.8rem;overflow:hidden}.m-crown span{border-radius:.55rem}
+@media (min-width:1001px){.m-crowns>.m-text{justify-content:space-between;border-top:1px solid #B08D4F;border-bottom:1px solid #B08D4F;padding:1.4rem 0}.m-crowns .m-text h2{font-size:clamp(2.3rem,3.9vw,4.1rem);line-height:1.04}}
+@media (max-width:1000px){.m-crowns .m-text{gap:1.5rem}}
+/* awards banner: heading fills its column, no hollow between text and photo */
+.tribute{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(1.75rem,4vw,4.5rem)}
+.tribute h2{font-size:clamp(2.3rem,5vw,5.4rem);text-wrap:balance}
+.tribute h2:before{content:"";display:block;width:4rem;height:1px;background:#B08D4F;margin-bottom:clamp(1.1rem,2vw,2rem)}
+.tribute p{font-size:clamp(1.05rem,1.4vw,1.35rem);max-width:34ch;margin:1.5rem 0 2.1rem}
+@media (max-width:760px){.tribute{grid-template-columns:minmax(0,1fr)}.tribute h2{font-size:clamp(1.9rem,9.6vw,3.6rem)}}
