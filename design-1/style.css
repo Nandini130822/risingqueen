@@ -329,3 +329,5 @@ body>footer a,.join address a{overflow-wrap:anywhere}.note a{color:inherit}
 @media (max-width:760px){.gains ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.75rem}}
 @media (max-width:300px){.gains ul{grid-template-columns:minmax(0,1fr)}}
 dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9}dialog.film .close{bottom:auto;top:.6rem}
+/* finale photograph runs edge to edge, heading on the page margin */
+.stage{padding:0}.stage h2{padding-left:var(--pad);padding-right:var(--pad)}
