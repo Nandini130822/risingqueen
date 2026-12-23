@@ -48,6 +48,7 @@ document.querySelectorAll('[data-award]').forEach(a=>a.addEventListener('click',
 // thank-you messages
 const yes={
   season2:['Your crown awaits.','Your registration is in. Our team will call you with the Season 2 audition dates.','Your reference number will appear here.'],
+  login:['Welcome, queen.','You are logged in. Your schedule and stay details will appear here.'],
   awards:['She’ll be proud.','Your nomination is in. Our team will review it and get in touch.']
 }[q.get('for')];
 if(yes&&$('#y-h')){$('#y-h').textContent=yes[0];$('#y-p').textContent=yes[1];if(yes[2]){$('#y-r').textContent=yes[2];$('#y-r').hidden=false}}
@@ -81,3 +82,6 @@ if(faq){
     pics.forEach((m,k)=>{m.classList.toggle('on',k===i);m.alt=k===i?qs[k].dataset.alt:''});
   }));
 }
+
+// participant login: number first, then the code
+if(q.get('step')==='code'&&$('#l2')){$('#l1').hidden=true;$('#l2').hidden=false;$('#l2 input').focus()}

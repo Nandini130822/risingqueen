@@ -178,3 +178,13 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
 /* closing form: fields, then the choice, then the button, all on one left edge */
 .b-form form{row-gap:1.6rem}.b-form fieldset,.b-form form>.btn{grid-column:1/-1}.b-form form>.btn{justify-self:start}
 @media (min-width:1001px){.help>.faq-photo{width:100%;height:auto;min-height:0;aspect-ratio:3/5.2}}
+@media (max-width:760px){.m-crowns{grid-template-columns:repeat(3,70vw);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--pad);scrollbar-width:none;padding-bottom:.25rem}.m-crowns .m-text,.m-crowns>.small{position:sticky;left:0;width:calc(100vw - 2*var(--pad))}.m-crown{scroll-snap-align:start}}
+/* home: the bar is clear over the hero photograph, white once you scroll */
+.b-hero{padding-top:0}
+.b-hero>img{object-position:50% 0}
+@media (min-width:761px){.b-hero>img{height:clamp(30rem,100svh,62vw)}.b-hero>.b-copy{padding-top:calc(var(--bar) + 1rem)}}
+@media (max-width:760px){.b-hero>img{height:clamp(33rem,100svh,50rem);object-position:92% 0}}
+.nav{transition:transform .45s var(--ease),background-color .3s,color .3s}
+.nav:not(.solid):not(.open){background:linear-gradient(rgba(58,18,52,.72),rgba(58,18,52,0));color:#fff;border-color:transparent;box-shadow:none}
+.nav:not(.solid):not(.open) .nav-cta{background-color:#fff;border-color:#fff;color:var(--ink)}
+.nav:not(.solid):not(.open) .burger i{background:#fff}.nav:not(.solid):not(.open):after{background:rgba(255,255,255,.28)}
