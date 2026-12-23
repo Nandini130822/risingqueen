@@ -264,3 +264,25 @@ dialog.film{width:min(94vw,calc(86svh*16/9),80rem);height:auto;aspect-ratio:16/9
   .tribute figure{order:-1;margin:0 0 clamp(.8rem,1.6vw,1.75rem) clamp(.8rem,1.6vw,1.75rem)}
   .tribute figure:before{inset:clamp(.8rem,1.6vw,1.75rem) clamp(.8rem,1.6vw,1.75rem) calc(-1*clamp(.8rem,1.6vw,1.75rem)) calc(-1*clamp(.8rem,1.6vw,1.75rem))}
 }
+
+/* calmer type scale */
+.lx-ban h2{font-size:clamp(2.1rem,4.6vw,5rem)}.lx-ban p{font-size:clamp(1rem,1.2vw,1.2rem)}
+.tribute p{font-size:clamp(1rem,1.15vw,1.15rem)}
+.b-way li{font-size:clamp(.95rem,1.1vw,1.1rem)}
+@media (min-width:761px){
+  .tribute h2{font-size:clamp(2rem,3.7vw,4rem)}
+  .gains h2{font-size:clamp(2rem,3.6vw,3.9rem)}.gains h3{font-size:clamp(1.3rem,1.8vw,1.9rem)}.gains p{font-size:clamp(.95rem,1.05vw,1.1rem)}
+}
+@media (min-width:1001px){.m-crowns .m-text h2{font-size:clamp(2rem,3.2vw,3.4rem)}}
+
+/* hero keeps its original scale; every other section heading shares one size */
+.b-hero h1{font-family:GildaHero,Gilda,Georgia,serif}
+main h2:not(#_){font-size:clamp(1.9rem,3.4vw,3.7rem)}
+@media (max-width:760px){main h2:not(#_){font-size:clamp(1.7rem,8vw,2.9rem)}}
+/* Neha section fits one screen on laptops and desktops */
+@media (min-width:761px){
+  .invite{height:clamp(24rem,calc(100svh - var(--bar) - 2.5rem),58vw)}
+  .invite .mid{min-height:0;justify-content:flex-start}
+  .invite .mid figure{aspect-ratio:auto;flex:1;min-height:0}
+  .invite .wide{height:auto;min-height:0}
+}
